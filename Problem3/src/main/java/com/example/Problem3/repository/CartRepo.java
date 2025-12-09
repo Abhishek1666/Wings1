@@ -9,5 +9,5 @@ import java.util.Optional;
 @Repository
 public interface CartRepo extends JpaRepository<Cart,Integer> {
 
-    Optional<Cart> findByUsername(String username);
+    Optional<Cart> findByUserInfoUsername(String username);
 }

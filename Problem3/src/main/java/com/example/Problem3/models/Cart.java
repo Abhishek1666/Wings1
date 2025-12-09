@@ -20,7 +20,7 @@ public class Cart {
     @JsonIgnore
     private UserInfo userInfo;
 
-    @OneToMany
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<CartProduct> cartProducts;
 
     public Cart(int cartId, double totalAmount, UserInfo userInfo, List<CartProduct> cartProducts) {

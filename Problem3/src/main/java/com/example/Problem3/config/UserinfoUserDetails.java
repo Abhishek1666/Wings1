@@ -1,33 +1,28 @@
 package com.example.Problem3.config;
 
 import com.example.Problem3.models.UserInfo;
-
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-import java.util.List;
+import java.util.Collections;
 
 public class UserinfoUserDetails implements UserDetails {
 
-    private UserInfo userInfo;
+    private final UserInfo userInfo;
+
+    public UserinfoUserDetails(UserInfo userInfo) {
+        this.userInfo = userInfo;
+    }
 
     public UserInfo getUserInfo(){
         return userInfo;
     }
 
-    private String name;
-    private String password;
-    List<GrantedAuthority> authorities;
-
-    public UserinfoUserDetails(UserInfo userInfo){
-
-    }
-
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return null;
+        return Collections.singletonList(new SimpleGrantedAuthority(userInfo.getRoles()));
     }
 
     @Override

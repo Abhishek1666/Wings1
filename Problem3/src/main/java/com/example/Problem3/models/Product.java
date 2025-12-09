@@ -9,7 +9,6 @@ public class Product {
 
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     @Id
-    @JsonIgnore
     private int productId;
 
     private String productName;
@@ -24,8 +23,8 @@ public class Product {
 
 
     @ManyToOne
-    @JoinColumn(name="category_id", referencedColumnName = "categoryId", updatable = false)
-    @JsonIgnore
+    @JoinColumn(name="category_id", referencedColumnName = "categoryId")
+
     private Category category;
 
     public Product() {

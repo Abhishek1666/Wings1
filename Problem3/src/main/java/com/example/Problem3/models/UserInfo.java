@@ -5,8 +5,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+import java.io.Serializable;
+
 @Entity
-public class UserInfo {
+public class UserInfo implements Serializable {
 
     private static final long serialVersionUID = 5536306799835655715L;
 
@@ -14,7 +16,7 @@ public class UserInfo {
     @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private int userId;
 
-    private String userName;
+    private String username;
 
     private String password;
 
@@ -25,15 +27,15 @@ public class UserInfo {
     }
 
 
-    public UserInfo(String userName, String password, String roles) {
-        this.userName = userName;
+    public UserInfo(String username, String password, String roles) {
+        this.username = username;
         this.password = password;
         this.roles = roles;
     }
 
     public UserInfo(int userId, String userName, String password, String roles) {
         this.userId = userId;
-        this.userName = userName;
+        this.username = userName;
         this.password = password;
         this.roles = roles;
     }
@@ -47,11 +49,11 @@ public class UserInfo {
     }
 
     public String getUserName() {
-        return userName;
+        return username;
     }
 
     public void setUserName(String userName) {
-        this.userName = userName;
+        this.username = userName;
     }
 
     public String getPassword() {
@@ -74,7 +76,7 @@ public class UserInfo {
     public String toString() {
         return "UserInfo{" +
                 "userId=" + userId +
-                ", userName='" + userName + '\'' +
+                ", userName='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", roles='" + roles + '\'' +
                 '}';

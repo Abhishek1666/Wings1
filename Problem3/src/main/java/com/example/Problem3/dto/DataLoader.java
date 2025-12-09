@@ -63,11 +63,11 @@ public class DataLoader  implements CommandLineRunner {
         UserInfo user3 = userRepo.findById(3).orElseThrow(() -> new RuntimeException("User not found"));
         UserInfo user4 = userRepo.findById(4).orElseThrow(() -> new RuntimeException("User not found"));
 
-        Category cate1 = categoryRepo.findById(2).orElseThrow(() -> new RuntimeException("Category not found"));
+        Category cate1 = categoryRepo.findById(1).orElseThrow(() -> new RuntimeException("Category not found"));
         Category cate2 = categoryRepo.findById(5).orElseThrow(() -> new RuntimeException("Category not found"));
 
-        Product product1 = new Product(29190, "Apple iPad 10.2 8th gen WiFi i0S storage", user3, cate1);
-        Product product2 = new Product(10, "Crocin", user4, cate2);
+        Product product1 = new Product(29190, "Apple iPad 10.2th Gen WiFi IOS Tablet", user3, cate1);
+        Product product2 = new Product(10, "Crocin pain relief tablet", user4, cate2);
 
         productRepo.save(product1);
         productRepo.save(product2);

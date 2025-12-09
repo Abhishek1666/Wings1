@@ -12,8 +12,8 @@ import java.util.Optional;
 public interface ProductRepo extends JpaRepository<Product,Integer> {
 
     List<Product> findByProductNameContainingIgnoreCaseOrCategoryCategoryNameContainingIgnoreCase(String productName, String categoryName);
-    List<Product> findBySellerUserId(String username);
+    List<Product> findBySeller_UserId(int userId);
 
+    Optional<Product> findBySeller_UserIdAndProductId(int userId, int productId);
 
-    Optional<Product> findBySellerUserIdAndProductId(String username, Integer productId);
 }

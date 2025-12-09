@@ -11,10 +11,13 @@ import java.util.Optional;
 @Repository
 public interface CartProductRepo extends JpaRepository<CartProduct, Long> {
 
-    Optional<CartProduct> findByCartUserUserIdAndProductProductId(Integer userId,Integer prouctId);
+    Optional<CartProduct> findByCartUserInfoUserIdAndProductProductId(Integer userId, Integer productId);
+
 
     @Transactional
-    void deleteByCartUserUserIdAndProductProductId(Integer userId, Integer productId);
+    void deleteByProductProductIdAndCartUserInfoUserId(Integer productId, Integer userId);
+
+
 
 
 }
